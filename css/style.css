@@ -58,3 +58,9 @@ header h1 {
 #login-form button:hover {
     background-color: #555;
 }
+
+#login-form input:focus-visible,
+#login-form button:focus-visible {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}

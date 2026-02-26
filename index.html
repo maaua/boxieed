@@ -12,16 +12,16 @@
     </header>
     <main>
         <p>Welcome to the NextGen School Management Platform, your all-in-one solution for managing school operations efficiently and effectively. Our platform offers a comprehensive suite of tools for administrators, teachers, students, and parents.</p>
-        <section id="login-form">
-            <h2>Login</h2>
+        <section id="login-form" aria-labelledby="login-heading">
+            <h2 id="login-heading">Login</h2>
             <form id="login-form-element">
                 <div>
                     <label for="username">Username:</label>
-                    <input type="text" id="username" name="username">
+                    <input type="text" id="username" name="username" required autocomplete="username" placeholder="Enter your username">
                 </div>
                 <div>
                     <label for="password">Password:</label>
-                    <input type="password" id="password" name="password">
+                    <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Enter your password">
                 </div>
                 <button type="submit">Login</button>
             </form>
