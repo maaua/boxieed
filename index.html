@@ -15,13 +15,14 @@
         <section id="login-form">
             <h2>Login</h2>
             <form id="login-form-element">
+                <div id="login-error-message" class="error-message" aria-live="polite"></div>
                 <div>
                     <label for="username">Username:</label>
-                    <input type="text" id="username" name="username">
+                    <input type="text" id="username" name="username" required autocomplete="username">
                 </div>
                 <div>
                     <label for="password">Password:</label>
-                    <input type="password" id="password" name="password">
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
                 </div>
                 <button type="submit">Login</button>
             </form>

@@ -58,3 +58,20 @@ header h1 {
 #login-form button:hover {
     background-color: #555;
 }
+
+#login-form input:focus-visible,
+#login-form button:focus-visible {
+    outline: 3px solid #007bff;
+    outline-offset: 2px;
+}
+
+.error-message {
+    color: #d93025;
+    background-color: #fce8e6;
+    border: 1px solid #f28b82;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    display: none;
+    font-size: 0.9em;
+}
