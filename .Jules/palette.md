@@ -1,0 +1,3 @@
+## 2025-05-15 - Improving Login Accessibility and Feedback
+**Learning:** Initial exploration revealed that the login form lacked 'autocomplete' and 'required' attributes, which are essential for accessibility and a smoother user experience (supporting password managers and immediate feedback). Additionally, the absence of an 'aria-live' region for errors meant screen reader users would not be notified of login failures.
+**Action:** Implement 'autocomplete' and 'required' attributes on all login forms, and ensure a dedicated 'aria-live="polite"' element is present to provide accessible dynamic feedback for errors.
