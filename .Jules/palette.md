@@ -1,0 +1,3 @@
+## 2025-05-15 - Enhanced Login Form Accessibility and Feedback
+**Learning:** For forms in this application, using `aria-live="polite"` and `role="alert"` on error containers, combined with a manual `input` event listener to clear errors, provides a smooth, accessible validation experience. The `:focus-visible` pseudo-class with a high-contrast outline is the preferred way to ensure keyboard accessibility without affecting mouse users.
+**Action:** Apply the `input` event listener pattern to all future form fields to clear validation errors immediately as the user corrects them. Always use the established `:focus-visible` style for interactive elements.
