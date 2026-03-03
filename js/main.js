@@ -6,15 +6,12 @@
  */
 function handleLogin() {
     // 1. Retrieve username and password from the login form in index.html
-    // Example:
-    // const usernameInput = document.getElementById('username');
-    // const passwordInput = document.getElementById('password');
-    // const username = usernameInput.value;
-    // const password = passwordInput.value;
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const username = usernameInput ? usernameInput.value : "";
+    const password = passwordInput ? passwordInput.value : "";
+
     console.log("Attempting to retrieve username and password from form...");
-    // For demonstration, we'll use placeholder values
-    const username = "testuser"; 
-    const password = "password123";
     console.log(`Username: ${username}, Password: (hidden)`);
 
     // 2. Process of looking up the user
@@ -34,11 +31,9 @@ function handleLogin() {
     console.log("User found (simulated):", simulatedUser);
 
     // 3. Process of verifying the password
-    // Example: "Compare provided password with stored hashed password"
-    // This would involve a secure password comparison function (e.g., bcrypt.compare)
-    // const isPasswordValid = comparePassword(password, user.passwordHash); // Conceptual
     console.log("Verifying password...");
-    const isPasswordValid = (password === "password123" && simulatedUser.username === "testuser"); // Simplified for this example
+    // Simplified for this example - in a real app, this would be done on the server
+    const isPasswordValid = (username === "admin" && password === "admin123");
 
     if (isPasswordValid) {
         console.log("Password verified.");
@@ -83,12 +78,12 @@ function handleLogin() {
     } else {
         // 6. Basic error handling
         console.error("Login failed: User not found or password incorrect.");
-        // Example: Display error message on the page
-        // const errorMessageElement = document.getElementById('login-error-message');
-        // if (errorMessageElement) {
-        //     errorMessageElement.textContent = "Invalid username or password.";
-        //     errorMessageElement.style.display = 'block';
-        // }
+        // Display error message on the page
+        const errorMessageElement = document.getElementById('login-error-message');
+        if (errorMessageElement) {
+            errorMessageElement.textContent = "Invalid username or password.";
+            errorMessageElement.style.display = 'block';
+        }
     }
 }
 
@@ -101,6 +96,18 @@ document.addEventListener('DOMContentLoaded', () => {
             event.preventDefault(); // Prevent actual form submission for this conceptual example
             console.log('Login form submission intercepted (conceptual)...');
             handleLogin(); // Call the conceptual login handler
+        });
+
+        // Clear error message on input
+        const inputs = loginForm.querySelectorAll('input');
+        const errorMessageElement = document.getElementById('login-error-message');
+        inputs.forEach(input => {
+            input.addEventListener('input', () => {
+                if (errorMessageElement) {
+                    errorMessageElement.style.display = 'none';
+                    errorMessageElement.textContent = '';
+                }
+            });
         });
     } else {
         console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
