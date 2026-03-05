@@ -1,0 +1,3 @@
+## 2025-05-15 - [Standardized Focus and Dynamic Error Clearing]
+**Learning:** In a static HTML/JS environment, users expect modern form behaviors like autocomplete, required field validation, and immediate feedback. Clearing error messages as soon as the user begins to correct their input (the `input` event) provides a more fluid and less frustrating experience than waiting for the next submit. Additionally, using `:focus-visible` ensures high-contrast focus indicators for keyboard users without adding visual noise for mouse users.
+**Action:** Implement `input` event listeners to hide error states on forms, and always include a global `:focus-visible` style with `outline-offset` to ensure accessibility across all interactive elements.
