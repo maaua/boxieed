@@ -6,15 +6,11 @@
  */
 function handleLogin() {
     // 1. Retrieve username and password from the login form in index.html
-    // Example:
-    // const usernameInput = document.getElementById('username');
-    // const passwordInput = document.getElementById('password');
-    // const username = usernameInput.value;
-    // const password = passwordInput.value;
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const username = usernameInput.value;
+    const password = passwordInput.value;
     console.log("Attempting to retrieve username and password from form...");
-    // For demonstration, we'll use placeholder values
-    const username = "testuser"; 
-    const password = "password123";
     console.log(`Username: ${username}, Password: (hidden)`);
 
     // 2. Process of looking up the user
@@ -83,12 +79,11 @@ function handleLogin() {
     } else {
         // 6. Basic error handling
         console.error("Login failed: User not found or password incorrect.");
-        // Example: Display error message on the page
-        // const errorMessageElement = document.getElementById('login-error-message');
-        // if (errorMessageElement) {
-        //     errorMessageElement.textContent = "Invalid username or password.";
-        //     errorMessageElement.style.display = 'block';
-        // }
+        const errorMessageElement = document.getElementById('login-error-message');
+        if (errorMessageElement) {
+            errorMessageElement.textContent = "Invalid username or password.";
+            errorMessageElement.style.display = 'block';
+        }
     }
 }
 
@@ -96,6 +91,20 @@ function handleLogin() {
 document.addEventListener('DOMContentLoaded', () => {
     // Ensure the form ID in index.html is 'login-form-element'
     const loginForm = document.getElementById('login-form-element'); 
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const errorMessageElement = document.getElementById('login-error-message');
+
+    const clearError = () => {
+        if (errorMessageElement) {
+            errorMessageElement.textContent = '';
+            errorMessageElement.style.display = 'none';
+        }
+    };
+
+    if (usernameInput) usernameInput.addEventListener('input', clearError);
+    if (passwordInput) passwordInput.addEventListener('input', clearError);
+
     if (loginForm) {
         loginForm.addEventListener('submit', (event) => {
             event.preventDefault(); // Prevent actual form submission for this conceptual example
