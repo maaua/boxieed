@@ -58,3 +58,15 @@ header h1 {
 #login-form button:hover {
     background-color: #555;
 }
+
+/* Accessibility: Focus visible styles */
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid #007bff;
+    outline-offset: 2px;
+}
+
+#login-error-message {
+    color: red;
+    margin-bottom: 10px;
+}
