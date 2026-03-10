@@ -58,3 +58,19 @@ header h1 {
 #login-form button:hover {
     background-color: #555;
 }
+
+.error-message {
+    color: #d9534f;
+    background-color: #f2dede;
+    border: 1px solid #ebccd1;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+/* High-contrast focus indicator for keyboard users */
+:focus-visible {
+    outline: 3px solid #007bff;
+    outline-offset: 2px;
+}
