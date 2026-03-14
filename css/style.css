@@ -46,6 +46,10 @@ header h1 {
     border-radius: 3px;
 }
 
+#login-form #password {
+    padding-right: 35px;
+}
+
 #login-form button {
     background-color: #333;
     color: #fff;
@@ -57,4 +61,33 @@ header h1 {
 
 #login-form button:hover {
     background-color: #555;
+}
+
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#login-form #toggle-password {
+    position: absolute;
+    right: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    font-size: 1.2em;
+    color: #333;
+}
+
+#login-error {
+    color: #d93025;
+    font-size: 0.875rem;
+    margin-bottom: 10px;
+    display: none;
+}
+
+:focus-visible {
+    outline: 3px solid #007bff !important;
+    outline-offset: 2px;
 }
