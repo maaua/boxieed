@@ -44,17 +44,55 @@ header h1 {
     box-sizing: border-box;
     border: 1px solid #ddd;
     border-radius: 3px;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 }
 
-#login-form button {
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#password {
+    padding-right: 40px !important;
+}
+
+#toggle-password {
+    position: absolute;
+    right: 5px;
+    background: none;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    transition: color 0.2s ease-in-out;
+}
+
+#toggle-password:hover {
+    color: #000;
+}
+
+#login-form button[type="submit"] {
     background-color: #333;
     color: #fff;
     padding: 10px 15px;
     border: none;
     border-radius: 3px;
     cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
 }
 
-#login-form button:hover {
+#login-form button[type="submit"]:hover {
     background-color: #555;
+}
+
+/* Accessibility: Focus indicators */
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid #007bff !important;
+    outline-offset: 2px;
 }
