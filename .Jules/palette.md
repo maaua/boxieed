@@ -1,0 +1,3 @@
+## 2025-05-14 - [Password Visibility and Focus Accessibility]
+**Learning:** Implementing a password visibility toggle requires careful handling of ARIA labels and input padding to ensure both visual and screen-reader accessibility. High-contrast focus indicators using :focus-visible provide essential guidance for keyboard users without adding visual noise for mouse users.
+**Action:** Always wrap password inputs in a relative container when adding toggles, use absolute positioning for the toggle button, and apply 'padding-right' to the input to prevent text overlap. Use a consistent high-contrast outline for focus states.
