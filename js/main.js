@@ -102,6 +102,19 @@ document.addEventListener('DOMContentLoaded', () => {
             console.log('Login form submission intercepted (conceptual)...');
             handleLogin(); // Call the conceptual login handler
         });
+
+        // Password visibility toggle logic
+        const passwordInput = document.getElementById('password');
+        const togglePasswordButton = document.getElementById('toggle-password');
+
+        if (passwordInput && togglePasswordButton) {
+            togglePasswordButton.addEventListener('click', () => {
+                const isPassword = passwordInput.type === 'password';
+                passwordInput.type = isPassword ? 'text' : 'password';
+                togglePasswordButton.textContent = isPassword ? 'Hide' : 'Show';
+                togglePasswordButton.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+            });
+        }
     } else {
         console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
     }
