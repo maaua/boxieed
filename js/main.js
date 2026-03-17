@@ -7,14 +7,11 @@
 function handleLogin() {
     // 1. Retrieve username and password from the login form in index.html
     // Example:
-    // const usernameInput = document.getElementById('username');
-    // const passwordInput = document.getElementById('password');
-    // const username = usernameInput.value;
-    // const password = passwordInput.value;
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const username = usernameInput ? usernameInput.value : "";
+    const password = passwordInput ? passwordInput.value : "";
     console.log("Attempting to retrieve username and password from form...");
-    // For demonstration, we'll use placeholder values
-    const username = "testuser"; 
-    const password = "password123";
     console.log(`Username: ${username}, Password: (hidden)`);
 
     // 2. Process of looking up the user
@@ -83,26 +80,46 @@ function handleLogin() {
     } else {
         // 6. Basic error handling
         console.error("Login failed: User not found or password incorrect.");
-        // Example: Display error message on the page
-        // const errorMessageElement = document.getElementById('login-error-message');
-        // if (errorMessageElement) {
-        //     errorMessageElement.textContent = "Invalid username or password.";
-        //     errorMessageElement.style.display = 'block';
-        // }
+        const errorMessageElement = document.getElementById('login-error-message');
+        if (errorMessageElement) {
+            errorMessageElement.textContent = "Invalid username or password. Please try again.";
+            errorMessageElement.style.display = 'block';
+        }
     }
 }
 
 // Event listener for login form submission would call handleLogin()
 document.addEventListener('DOMContentLoaded', () => {
-    // Ensure the form ID in index.html is 'login-form-element'
-    const loginForm = document.getElementById('login-form-element'); 
+    const loginForm = document.getElementById('login-form-element');
+    const passwordInput = document.getElementById('password');
+    const togglePasswordButton = document.getElementById('toggle-password');
+    const errorMessage = document.getElementById('login-error-message');
+
+    if (togglePasswordButton && passwordInput) {
+        togglePasswordButton.addEventListener('click', () => {
+            const isPassword = passwordInput.getAttribute('type') === 'password';
+            passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+            togglePasswordButton.textContent = isPassword ? '🔒' : '👁️';
+            togglePasswordButton.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+    }
+
     if (loginForm) {
         loginForm.addEventListener('submit', (event) => {
-            event.preventDefault(); // Prevent actual form submission for this conceptual example
-            console.log('Login form submission intercepted (conceptual)...');
-            handleLogin(); // Call the conceptual login handler
+            event.preventDefault();
+            handleLogin();
+        });
+
+        // Clear error message when user starts typing
+        loginForm.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', () => {
+                if (errorMessage) {
+                    errorMessage.textContent = '';
+                    errorMessage.style.display = 'none';
+                }
+            });
         });
     } else {
-        console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
+        console.warn('Login form with ID "login-form-element" not found.');
     }
 });
