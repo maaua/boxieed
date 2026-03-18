@@ -92,8 +92,24 @@ function handleLogin() {
     }
 }
 
-// Event listener for login form submission would call handleLogin()
+// Event listener for login form submission and UI enhancements
 document.addEventListener('DOMContentLoaded', () => {
+    // 🎨 Palette: Password Visibility Toggle Logic
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+
+    if (togglePassword && passwordInput) {
+        togglePassword.addEventListener('click', () => {
+            const isPassword = passwordInput.getAttribute('type') === 'password';
+            passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+
+            // Toggle emoji and ARIA attributes
+            togglePassword.textContent = isPassword ? '🔒' : '👁️';
+            togglePassword.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+            togglePassword.setAttribute('aria-pressed', isPassword ? 'true' : 'false');
+        });
+    }
+
     // Ensure the form ID in index.html is 'login-form-element'
     const loginForm = document.getElementById('login-form-element'); 
     if (loginForm) {
