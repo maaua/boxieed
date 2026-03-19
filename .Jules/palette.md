@@ -1,0 +1,3 @@
+## 2026-03-19 - Password Visibility Toggle UX
+**Learning:** Implementing a password visibility toggle as an absolute-positioned button inside a relative container requires explicit vertical centering (e.g., `top: 50%`, `transform: translateY(-50%)`) to handle various input heights and ensure visual alignment. Using `!important` for padding on the input is often necessary in simple CSS setups to guarantee the button doesn't overlap the text.
+**Action:** Always wrap password inputs in a relative container with a `display: flex` and `align-items: center` pattern when adding toggles, and use `aria-label` updates for screen reader parity.
