@@ -1,0 +1,3 @@
+## 2025-05-15 - [Password Visibility Toggle and Focus States]
+**Learning:** Testing `:focus-visible` styles with Playwright requires using `page.keyboard.press('Tab')` instead of `page.focus()`, as the latter may not trigger the pseudo-class intended specifically for keyboard navigation. Additionally, when overriding global button styles for micro-UX elements like toggles, higher selector specificity (e.g., `#login-form #toggle-password`) and `background: transparent !important` may be necessary to maintain visual consistency.
+**Action:** Use keyboard simulation for accessibility verification and apply scoped selectors for UI-specific buttons to ensure style stability.
