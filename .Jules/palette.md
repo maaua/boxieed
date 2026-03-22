@@ -1,0 +1,3 @@
+## 2025-05-14 - Login Form Accessibility and Usability Improvements
+**Learning:** For static HTML forms without a built-in UI framework, a password visibility toggle requires a combination of `position: relative` on a wrapper (`.input-group`) and `position: absolute` on the toggle button to maintain layout integrity. Accessibility is greatly improved by using `:focus-visible` for high-contrast indicators and adding `autocomplete` attributes to assist password managers.
+**Action:** Always wrap password inputs for toggles, use absolute positioning for the toggle to avoid shifting elements, and prioritize `:focus-visible` for keyboard navigation in minimal design systems.
