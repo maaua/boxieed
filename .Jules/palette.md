@@ -1,0 +1,3 @@
+## 2024-05-24 - [Password Visibility Toggle and Enhanced Accessibility]
+**Learning:** In a legacy or simple static HTML/JS project, micro-UX improvements like a password toggle and clear error states significantly enhance the "feel" of the app without requiring large architectural changes. Using `aria-live="polite"` and `role="alert"` for error messages ensures that conceptual logic changes (like displaying an error) are communicated to all users, including those using screen readers.
+**Action:** When working with forms in this project, always ensure they have `required` and `autocomplete` attributes, and implement inline error clearing on input to provide a more responsive experience.

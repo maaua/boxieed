@@ -40,6 +40,11 @@ function handleLogin() {
     console.log("Verifying password...");
     const isPasswordValid = (password === "password123" && simulatedUser.username === "testuser"); // Simplified for this example
 
+    const errorMessageElement = document.getElementById('login-error-message');
+    if (errorMessageElement) {
+        errorMessageElement.textContent = ""; // Clear previous error
+    }
+
     if (isPasswordValid) {
         console.log("Password verified.");
         // 4. Retrieve the user's role after successful authentication.
@@ -81,14 +86,11 @@ function handleLogin() {
                 // window.location.href = "dashboard.html"; // Or an error page
         }
     } else {
-        // 6. Basic error handling
+        // 6. Improved error handling with DOM display
         console.error("Login failed: User not found or password incorrect.");
-        // Example: Display error message on the page
-        // const errorMessageElement = document.getElementById('login-error-message');
-        // if (errorMessageElement) {
-        //     errorMessageElement.textContent = "Invalid username or password.";
-        //     errorMessageElement.style.display = 'block';
-        // }
+        if (errorMessageElement) {
+            errorMessageElement.textContent = "Invalid username or password.";
+        }
     }
 }
 
@@ -102,7 +104,37 @@ document.addEventListener('DOMContentLoaded', () => {
             console.log('Login form submission intercepted (conceptual)...');
             handleLogin(); // Call the conceptual login handler
         });
+
+        // Clear error message when user starts typing
+        loginForm.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', () => {
+                const errorMessageElement = document.getElementById('login-error-message');
+                if (errorMessageElement) {
+                    errorMessageElement.textContent = "";
+                }
+            });
+        });
     } else {
         console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
+    }
+
+    // Password visibility toggle logic
+    const togglePasswordButton = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+
+    if (togglePasswordButton && passwordInput) {
+        togglePasswordButton.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+
+            // Update button text and ARIA label
+            if (type === 'text') {
+                togglePasswordButton.textContent = '🔒';
+                togglePasswordButton.setAttribute('aria-label', 'Hide password');
+            } else {
+                togglePasswordButton.textContent = '👁️';
+                togglePasswordButton.setAttribute('aria-label', 'Show password');
+            }
+        });
     }
 });
