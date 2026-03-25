@@ -53,8 +53,22 @@ header h1 {
     border: none;
     border-radius: 3px;
     cursor: pointer;
+    transition: background-color 0.2s ease-in-out, transform 0.1s;
 }
 
 #login-form button:hover {
     background-color: #555;
+}
+
+#login-form button:active {
+    transform: scale(0.98);
+}
+
+:focus-visible {
+    outline: 3px solid #007bff !important;
+    outline-offset: 2px;
+}
+
+#login-form input:focus-visible {
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
 }

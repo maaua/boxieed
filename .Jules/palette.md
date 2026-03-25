@@ -1,0 +1,3 @@
+## 2025-05-14 - Micro-UX and Line Count Constraints
+**Learning:** In a legacy codebase with conceptual logic (like large switch-case blocks), attempting to refactor logic while adding UX features can easily exceed the 50-line diff limit. Additionally, CSS selectors must be carefully verified against the DOM structure, as parent containers and form elements may have similar but distinct IDs (e.g., `#login-form` vs `#login-form-element`).
+**Action:** Prioritize surgical UX additions over logic refactoring. Always double-check HTML IDs before writing CSS to avoid selector mismatches that break intended visual enhancements.
