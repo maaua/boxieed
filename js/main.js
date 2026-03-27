@@ -6,15 +6,14 @@
  */
 function handleLogin() {
     // 1. Retrieve username and password from the login form in index.html
-    // Example:
-    // const usernameInput = document.getElementById('username');
-    // const passwordInput = document.getElementById('password');
-    // const username = usernameInput.value;
-    // const password = passwordInput.value;
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const loginError = document.getElementById('login-error-message');
+
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value.trim();
+
     console.log("Attempting to retrieve username and password from form...");
-    // For demonstration, we'll use placeholder values
-    const username = "testuser"; 
-    const password = "password123";
     console.log(`Username: ${username}, Password: (hidden)`);
 
     // 2. Process of looking up the user
@@ -41,6 +40,7 @@ function handleLogin() {
     const isPasswordValid = (password === "password123" && simulatedUser.username === "testuser"); // Simplified for this example
 
     if (isPasswordValid) {
+        if (loginError) loginError.textContent = "";
         console.log("Password verified.");
         // 4. Retrieve the user's role after successful authentication.
         const userRole = simulatedUser.role;
@@ -83,12 +83,9 @@ function handleLogin() {
     } else {
         // 6. Basic error handling
         console.error("Login failed: User not found or password incorrect.");
-        // Example: Display error message on the page
-        // const errorMessageElement = document.getElementById('login-error-message');
-        // if (errorMessageElement) {
-        //     errorMessageElement.textContent = "Invalid username or password.";
-        //     errorMessageElement.style.display = 'block';
-        // }
+        if (loginError) {
+            loginError.textContent = "Invalid username or password.";
+        }
     }
 }
 
@@ -96,6 +93,11 @@ function handleLogin() {
 document.addEventListener('DOMContentLoaded', () => {
     // Ensure the form ID in index.html is 'login-form-element'
     const loginForm = document.getElementById('login-form-element'); 
+    const loginError = document.getElementById('login-error-message');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const togglePassword = document.getElementById('toggle-password');
+
     if (loginForm) {
         loginForm.addEventListener('submit', (event) => {
             event.preventDefault(); // Prevent actual form submission for this conceptual example
@@ -105,4 +107,23 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
     }
+
+    // Password visibility toggle logic
+    if (togglePassword && passwordInput) {
+        togglePassword.addEventListener('click', () => {
+            const isVisible = passwordInput.type === 'text';
+            passwordInput.type = isVisible ? 'password' : 'text';
+            togglePassword.textContent = isVisible ? '👁️' : '🔒';
+            togglePassword.setAttribute('aria-label', isVisible ? 'Show password' : 'Hide password');
+        });
+    }
+
+    // Clear error message on input
+    [usernameInput, passwordInput].forEach(input => {
+        if (input) {
+            input.addEventListener('input', () => {
+                if (loginError) loginError.textContent = "";
+            });
+        }
+    });
 });
