@@ -6,15 +6,16 @@
  */
 function handleLogin() {
     // 1. Retrieve username and password from the login form in index.html
-    // Example:
-    // const usernameInput = document.getElementById('username');
-    // const passwordInput = document.getElementById('password');
-    // const username = usernameInput.value;
-    // const password = passwordInput.value;
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const username = usernameInput ? usernameInput.value : "";
+    const password = passwordInput ? passwordInput.value : "";
+
     console.log("Attempting to retrieve username and password from form...");
-    // For demonstration, we'll use placeholder values
-    const username = "testuser"; 
-    const password = "password123";
+    // For demonstration, we'll use placeholder values if the form is empty
+    if (!username || !password) {
+        console.warn("Using placeholder values for demonstration.");
+    }
     console.log(`Username: ${username}, Password: (hidden)`);
 
     // 2. Process of looking up the user
@@ -92,7 +93,7 @@ function handleLogin() {
     }
 }
 
-// Event listener for login form submission would call handleLogin()
+// Event listener for login form submission and UI enhancements
 document.addEventListener('DOMContentLoaded', () => {
     // Ensure the form ID in index.html is 'login-form-element'
     const loginForm = document.getElementById('login-form-element'); 
@@ -104,5 +105,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     } else {
         console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
+    }
+
+    // Password visibility toggle logic
+    const passwordInput = document.getElementById('password');
+    const togglePasswordButton = document.getElementById('toggle-password');
+
+    if (passwordInput && togglePasswordButton) {
+        togglePasswordButton.addEventListener('click', () => {
+            const isPassword = passwordInput.getAttribute('type') === 'password';
+            passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+
+            // Update button visual and accessibility labels
+            togglePasswordButton.textContent = isPassword ? '🔒' : '👁️';
+            togglePasswordButton.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+
+            console.log(`Password visibility toggled to: ${isPassword ? 'visible' : 'hidden'}`);
+        });
     }
 });
