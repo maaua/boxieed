@@ -97,6 +97,21 @@ document.addEventListener('DOMContentLoaded', () => {
     // Ensure the form ID in index.html is 'login-form-element'
     const loginForm = document.getElementById('login-form-element'); 
     if (loginForm) {
+        const togglePassword = document.getElementById('toggle-password');
+        const passwordInput = document.getElementById('password');
+
+        if (togglePassword && passwordInput) {
+            togglePassword.addEventListener('click', () => {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+
+                // Update emoji icon and ARIA label
+                const isVisible = type === 'text';
+                togglePassword.textContent = isVisible ? '🔒' : '👁️';
+                togglePassword.setAttribute('aria-label', isVisible ? 'Hide password' : 'Show password');
+            });
+        }
+
         loginForm.addEventListener('submit', (event) => {
             event.preventDefault(); // Prevent actual form submission for this conceptual example
             console.log('Login form submission intercepted (conceptual)...');
