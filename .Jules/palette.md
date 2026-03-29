@@ -1,0 +1,3 @@
+## 2024-05-24 - [Accessible Password Visibility Toggle]
+**Learning:** Implementing a password visibility toggle requires careful consideration of both visual and screen reader feedback. Using an emoji as a button label is a compact way to indicate state, but it must be accompanied by a dynamic `aria-label` (e.g., "Show password" vs "Hide password") to ensure accessibility for users who cannot see the emoji. Furthermore, the toggle button must be placed within the logical tab order and given a clear focus indicator to maintain keyboard navigability.
+**Action:** Always pair visual state indicators (like icons or emojis) with dynamic `aria-label` updates and ensure high-contrast `:focus-visible` styles are applied to all interactive elements.
