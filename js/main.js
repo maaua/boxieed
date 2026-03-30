@@ -6,15 +6,11 @@
  */
 function handleLogin() {
     // 1. Retrieve username and password from the login form in index.html
-    // Example:
-    // const usernameInput = document.getElementById('username');
-    // const passwordInput = document.getElementById('password');
-    // const username = usernameInput.value;
-    // const password = passwordInput.value;
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const username = usernameInput.value;
+    const password = passwordInput.value;
     console.log("Attempting to retrieve username and password from form...");
-    // For demonstration, we'll use placeholder values
-    const username = "testuser"; 
-    const password = "password123";
     console.log(`Username: ${username}, Password: (hidden)`);
 
     // 2. Process of looking up the user
@@ -83,12 +79,12 @@ function handleLogin() {
     } else {
         // 6. Basic error handling
         console.error("Login failed: User not found or password incorrect.");
-        // Example: Display error message on the page
-        // const errorMessageElement = document.getElementById('login-error-message');
-        // if (errorMessageElement) {
-        //     errorMessageElement.textContent = "Invalid username or password.";
-        //     errorMessageElement.style.display = 'block';
-        // }
+        // Display error message on the page
+        const errorMessageElement = document.getElementById('login-error-message');
+        if (errorMessageElement) {
+            errorMessageElement.textContent = "Invalid username or password.";
+            errorMessageElement.style.display = 'block';
+        }
     }
 }
 
@@ -105,4 +101,35 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
     }
+
+    // Password visibility toggle logic
+    const togglePasswordButton = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+
+    if (togglePasswordButton && passwordInput) {
+        togglePasswordButton.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+
+            // Update icon and ARIA label
+            if (type === 'text') {
+                togglePasswordButton.textContent = '🔒';
+                togglePasswordButton.setAttribute('aria-label', 'Hide password');
+            } else {
+                togglePasswordButton.textContent = '👁️';
+                togglePasswordButton.setAttribute('aria-label', 'Show password');
+            }
+        });
+    }
+
+    // Clear error message when user starts typing
+    const inputs = document.querySelectorAll('#login-form-element input');
+    const errorMessageElement = document.getElementById('login-error-message');
+    inputs.forEach(input => {
+        input.addEventListener('input', () => {
+            if (errorMessageElement) {
+                errorMessageElement.style.display = 'none';
+            }
+        });
+    });
 });
