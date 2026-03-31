@@ -1,0 +1,3 @@
+## 2025-05-14 - [Password Visibility Toggle & Error Feedback]
+**Learning:** Implementing a password toggle within an existing form requires careful CSS specificity management to avoid inheriting unwanted button styles (like background colors or padding) that disrupt the input's visual alignment. Additionally, providing immediate feedback via `aria-live` regions for errors and clearing them on subsequent input significantly reduces user frustration.
+**Action:** Use high-specificity selectors and `position: absolute` for overlay toggles, and always pair visual error messages with ARIA roles for screen reader accessibility.
