@@ -1,0 +1,3 @@
+## 2025-05-14 - Password Visibility Toggle & Focus States
+**Learning:** Adding a password visibility toggle improves UX by allowing users to verify their input, especially on mobile or for complex passwords. Using `:focus-visible` ensures that high-contrast focus indicators are only shown to keyboard users, keeping the UI clean for mouse users while maintaining accessibility. ARIA labels must be updated dynamically when the toggle state changes to inform screen reader users.
+**Action:** Always include dynamic ARIA label updates when implementing interactive toggles and prefer `:focus-visible` for accessibility-focused focus styling.
