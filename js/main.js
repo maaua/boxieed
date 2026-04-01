@@ -6,15 +6,18 @@
  */
 function handleLogin() {
     // 1. Retrieve username and password from the login form in index.html
-    // Example:
-    // const usernameInput = document.getElementById('username');
-    // const passwordInput = document.getElementById('password');
-    // const username = usernameInput.value;
-    // const password = passwordInput.value;
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+
+    if (!usernameInput || !passwordInput) {
+        console.error("Username or password input field not found.");
+        return;
+    }
+
+    const username = usernameInput.value;
+    const password = passwordInput.value;
+
     console.log("Attempting to retrieve username and password from form...");
-    // For demonstration, we'll use placeholder values
-    const username = "testuser"; 
-    const password = "password123";
     console.log(`Username: ${username}, Password: (hidden)`);
 
     // 2. Process of looking up the user
@@ -92,7 +95,7 @@ function handleLogin() {
     }
 }
 
-// Event listener for login form submission would call handleLogin()
+// Event listener for login form submission and UI interactions
 document.addEventListener('DOMContentLoaded', () => {
     // Ensure the form ID in index.html is 'login-form-element'
     const loginForm = document.getElementById('login-form-element'); 
@@ -104,5 +107,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     } else {
         console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
+    }
+
+    // Password visibility toggle logic
+    const togglePasswordButton = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+
+    if (togglePasswordButton && passwordInput) {
+        togglePasswordButton.addEventListener('click', () => {
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            togglePasswordButton.textContent = isPassword ? '🔒' : '👁️';
+            togglePasswordButton.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
     }
 });
