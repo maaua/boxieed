@@ -92,7 +92,7 @@ function handleLogin() {
     }
 }
 
-// Event listener for login form submission would call handleLogin()
+// Event listener for login form submission and UI enhancements
 document.addEventListener('DOMContentLoaded', () => {
     // Ensure the form ID in index.html is 'login-form-element'
     const loginForm = document.getElementById('login-form-element'); 
@@ -104,5 +104,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     } else {
         console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
+    }
+
+    // Password visibility toggle logic
+    const passwordInput = document.getElementById('password');
+    const togglePasswordButton = document.getElementById('toggle-password');
+
+    if (passwordInput && togglePasswordButton) {
+        togglePasswordButton.addEventListener('click', () => {
+            const isPassword = passwordInput.getAttribute('type') === 'password';
+            passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+
+            // Update button UI and accessibility attributes
+            togglePasswordButton.textContent = isPassword ? '🔒' : '👁️';
+            togglePasswordButton.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
     }
 });
