@@ -1,0 +1,3 @@
+## 2025-05-15 - [Accessible Password Visibility Toggle & Focus States]
+**Learning:** In static HTML/CSS/JS platforms, high-contrast `:focus-visible` styles with `outline-offset` are essential for keyboard navigation clarity, especially when the default browser focus is subtle. Combining `aria-live="polite"` for error messages with clearing logic on `input` events provides immediate and accessible feedback that prevents screen reader "stutter" during correction.
+**Action:** Always wrap password inputs in a relative container with `input-group` and use absolute positioning for the toggle to avoid layout shifts. Update `aria-label` dynamically alongside the visual emoji to ensure synchronization for assistive technologies.

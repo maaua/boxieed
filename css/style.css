@@ -58,3 +58,52 @@ header h1 {
 #login-form button:hover {
     background-color: #555;
 }
+
+#login-form button:active {
+    transform: scale(0.98);
+}
+
+/* Accessibility: High-contrast focus indicators for keyboard users */
+:focus-visible {
+    outline: 3px solid #007bff !important;
+    outline-offset: 2px !important;
+}
+
+#login-form input:focus-visible {
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Password visibility toggle styling */
+.input-group {
+    display: flex;
+    position: relative;
+}
+
+#login-form-element #password {
+    padding-right: 45px !important;
+}
+
+#login-form-element #toggle-password {
+    background: transparent !important;
+    width: auto;
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    font-size: 1.2em;
+    color: inherit;
+}
+
+#login-form-element #toggle-password:hover {
+    background: rgba(0, 0, 0, 0.05) !important;
+}
+
+#login-error-message {
+    color: #d93025;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+    min-height: 1.2em;
+}
