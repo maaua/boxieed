@@ -1,0 +1,3 @@
+## 2025-05-14 - Standardizing Password Visibility Toggle and Focus Indicators
+**Learning:** In a vanilla HTML/CSS project, high-contrast `:focus-visible` indicators are essential for keyboard accessibility, especially when using custom interactive elements like a password toggle. Absolute positioning within an `.input-group` provides a clean UI for the toggle without disrupting the document flow.
+**Action:** Use `.input-group` with relative positioning for overlay buttons on inputs, and always implement `outline: 3px solid #007bff` with `outline-offset: 2px` for consistent keyboard focus feedback.
