@@ -5,17 +5,8 @@
  * This function simulates the login process and outlines the steps involved.
  */
 function handleLogin() {
-    // 1. Retrieve username and password from the login form in index.html
-    // Example:
-    // const usernameInput = document.getElementById('username');
-    // const passwordInput = document.getElementById('password');
-    // const username = usernameInput.value;
-    // const password = passwordInput.value;
-    console.log("Attempting to retrieve username and password from form...");
-    // For demonstration, we'll use placeholder values
-    const username = "testuser"; 
-    const password = "password123";
-    console.log(`Username: ${username}, Password: (hidden)`);
+    const uI = document.getElementById('username'), pI = document.getElementById('password');
+    const username = uI ? uI.value : "testuser", password = pI ? pI.value : "password123";
 
     // 2. Process of looking up the user
     // Example: "Query database for user with this username"
@@ -38,8 +29,9 @@ function handleLogin() {
     // This would involve a secure password comparison function (e.g., bcrypt.compare)
     // const isPasswordValid = comparePassword(password, user.passwordHash); // Conceptual
     console.log("Verifying password...");
-    const isPasswordValid = (password === "password123" && simulatedUser.username === "testuser"); // Simplified for this example
-
+    const isPasswordValid = (password === "password123" && simulatedUser.username === "testuser");
+    const err = document.getElementById('login-error-message');
+    if (err) { err.style.display = 'none'; err.textContent = ''; }
     if (isPasswordValid) {
         console.log("Password verified.");
         // 4. Retrieve the user's role after successful authentication.
@@ -81,28 +73,27 @@ function handleLogin() {
                 // window.location.href = "dashboard.html"; // Or an error page
         }
     } else {
-        // 6. Basic error handling
-        console.error("Login failed: User not found or password incorrect.");
-        // Example: Display error message on the page
-        // const errorMessageElement = document.getElementById('login-error-message');
-        // if (errorMessageElement) {
-        //     errorMessageElement.textContent = "Invalid username or password.";
-        //     errorMessageElement.style.display = 'block';
-        // }
+        console.error("Login failed.");
+        if (err) { err.textContent = "Invalid username or password."; err.style.display = 'block'; }
     }
 }
 
-// Event listener for login form submission would call handleLogin()
 document.addEventListener('DOMContentLoaded', () => {
-    // Ensure the form ID in index.html is 'login-form-element'
-    const loginForm = document.getElementById('login-form-element'); 
-    if (loginForm) {
-        loginForm.addEventListener('submit', (event) => {
-            event.preventDefault(); // Prevent actual form submission for this conceptual example
-            console.log('Login form submission intercepted (conceptual)...');
-            handleLogin(); // Call the conceptual login handler
+    const form = document.getElementById('login-form-element');
+    if (form) form.addEventListener('submit', (e) => { e.preventDefault(); handleLogin(); });
+    const pw = document.getElementById('password'), btn = document.getElementById('toggle-password');
+    if (pw && btn) {
+        btn.addEventListener('click', () => {
+            const hidden = pw.type === 'password';
+            pw.type = hidden ? 'text' : 'password';
+            btn.textContent = hidden ? '🙈' : '👁️';
+            btn.setAttribute('aria-label', hidden ? 'Hide password' : 'Show password');
         });
-    } else {
-        console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
     }
+    document.querySelectorAll('#login-form-element input').forEach(i => {
+        i.addEventListener('input', () => {
+            const e = document.getElementById('login-error-message');
+            if (e) e.style.display = 'none';
+        });
+    });
 });
