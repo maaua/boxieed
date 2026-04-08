@@ -1,0 +1,3 @@
+## 2025-05-15 - Password Visibility Toggle Implementation
+**Learning:** When implementing a password visibility toggle using absolute positioning within a flex container, it is critical to add sufficient `padding-right` to the input field (e.g., 40px) to prevent the revealed text from overlapping with the toggle button. Additionally, targeting the specific input ID for padding is more stable than using attribute selectors when the 'type' attribute is dynamically changed.
+**Action:** Always pair absolute-positioned inner buttons with corresponding padding on the parent input, and use stable ID selectors for layout-critical styles.
