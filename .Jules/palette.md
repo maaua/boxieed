@@ -1,0 +1,3 @@
+## 2025-05-14 - Enhancing Login Form Accessibility & Usability
+**Learning:** When implementing a password visibility toggle, avoid using attribute selectors like `input[type="password"]` for layout-critical styles (e.g., padding). When the input type is dynamically changed to "text", these styles will be lost, causing layout shifts. Targeting the input by a stable ID ensures consistent styling. Additionally, focus-visible indicators should be explicitly defined for all interactive elements to support keyboard navigation.
+**Action:** Use stable IDs for styling dynamic inputs and always include `:focus-visible` styles with high contrast for better accessibility.
