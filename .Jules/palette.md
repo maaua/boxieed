@@ -1,0 +1,3 @@
+## 2024-05-23 - CSS Specificity and Layout in Forms
+**Learning:** Generic button selectors in CSS (like `#login-form button`) can inadvertently apply styles (e.g., `width: 100%`) to specialized interactive elements like absolute-positioned password toggles, leading to critical UX regressions where the toggle covers the input field. Using higher specificity selectors (e.g., `#login-form-element #toggle-password`) and explicitly setting `width: auto` is essential for specialized buttons within a shared container.
+**Action:** Always verify the clickability and hit-box area of absolute-positioned interactive elements after applying global or container-level styles to the base tag.
