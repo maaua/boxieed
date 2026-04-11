@@ -95,7 +95,21 @@ function handleLogin() {
 // Event listener for login form submission would call handleLogin()
 document.addEventListener('DOMContentLoaded', () => {
     // Ensure the form ID in index.html is 'login-form-element'
-    const loginForm = document.getElementById('login-form-element'); 
+    const loginForm = document.getElementById('login-form-element');
+    const passwordInput = document.getElementById('password');
+    const togglePasswordButton = document.getElementById('toggle-password');
+
+    if (togglePasswordButton && passwordInput) {
+        togglePasswordButton.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+
+            // Update icon and aria-label for accessibility
+            togglePasswordButton.textContent = type === 'password' ? '👁️' : '🙈';
+            togglePasswordButton.setAttribute('aria-label', type === 'password' ? 'Show password' : 'Hide password');
+        });
+    }
+
     if (loginForm) {
         loginForm.addEventListener('submit', (event) => {
             event.preventDefault(); // Prevent actual form submission for this conceptual example
