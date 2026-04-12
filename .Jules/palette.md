@@ -1,0 +1,3 @@
+## 2025-05-15 - Password Visibility Toggle Implementation
+**Learning:** Broad CSS selectors (e.g., `#login-form button`) that set `width: 100%` can cause layout regressions for absolute-positioned elements like password toggles; always use higher specificity (ID selectors like `#toggle-password`) and `width: auto` to prevent the toggle from covering the input. Additionally, password toggle buttons must explicitly use `type="button"` to prevent them from triggering form submission when clicked inside a `<form>` element.
+**Action:** When implementing input-group toggles, wrap the input and button in a relative container, use high-specificity selectors for the button, and ensure the input has adequate right padding (e.g., 45px) to prevent text overlap.
