@@ -17,11 +17,14 @@
             <form id="login-form-element">
                 <div>
                     <label for="username">Username:</label>
-                    <input type="text" id="username" name="username">
+                    <input type="text" id="username" name="username" autocomplete="username" required>
                 </div>
                 <div>
                     <label for="password">Password:</label>
-                    <input type="password" id="password" name="password">
+                    <div class="input-group">
+                        <input type="password" id="password" name="password" autocomplete="current-password" required>
+                        <button type="button" id="toggle-password" aria-label="Show password">👁️</button>
+                    </div>
                 </div>
                 <button type="submit">Login</button>
             </form>
