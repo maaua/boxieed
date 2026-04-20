@@ -1,0 +1,3 @@
+## 2025-04-20 - [Consistent Selectors and Layout Regressions]
+**Learning:** Broad CSS selectors (e.g., `#login-form button`) that target elements within a container can lead to layout regressions when more specific ID-based selectors (e.g., `#login-form-element input`) are introduced for some but not all siblings. In this case, the login button lost its width and padding because the new `login-form-element` ID wasn't being used in its selector, while the inputs were correctly targeted.
+**Action:** Always audit sibling elements when introducing higher-specificity selectors or structural wrappers to ensure visual consistency. When targeting form elements, use the most specific common parent ID to maintain a cohesive design system.
