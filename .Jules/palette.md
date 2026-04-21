@@ -1,0 +1,3 @@
+## 2025-05-15 - [Importance of ID specificity in CSS selectors]
+**Learning:** In this codebase, form elements often reside within nested containers with similar IDs (e.g., `#login-form` vs `#login-form-element`). Using generic selectors like `#login-form button` can lead to layout regressions or ignored styles when specific elements are later targeted with higher-specificity ID selectors.
+**Action:** Always use the most specific ID available (e.g., `#login-form-element #login-submit`) for all interactive form controls to ensure styles are applied consistently and avoid specificity conflicts with parent containers.
