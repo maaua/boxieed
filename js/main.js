@@ -105,4 +105,21 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
     }
+
+    // Password visibility toggle logic
+    const togglePasswordButton = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+
+    if (togglePasswordButton && passwordInput) {
+        togglePasswordButton.addEventListener('click', () => {
+            const isPassword = passwordInput.getAttribute('type') === 'password';
+            passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+
+            // Update button UI
+            togglePasswordButton.textContent = isPassword ? '🙈' : '👁️‍🗨️';
+            const newLabel = isPassword ? 'Hide password' : 'Show password';
+            togglePasswordButton.setAttribute('aria-label', newLabel);
+            togglePasswordButton.setAttribute('title', newLabel);
+        });
+    }
 });
