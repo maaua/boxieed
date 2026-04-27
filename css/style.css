@@ -55,6 +55,16 @@ header h1 {
     cursor: pointer;
 }
 
-#login-form button:hover {
+#login-form button:hover, #login-form #toggle-password:hover {
     background-color: #555;
+}
+
+#login-form #toggle-password:hover {
+    background-color: #eee;
+    border-radius: 50%;
+}
+
+#login-form input:focus-visible, #login-form button:focus-visible {
+    outline: 3px solid #007bff;
+    outline-offset: 2px;
 }

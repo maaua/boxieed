@@ -94,6 +94,16 @@ function handleLogin() {
 
 // Event listener for login form submission would call handleLogin()
 document.addEventListener('DOMContentLoaded', () => {
+    const pwd = document.getElementById('password');
+    const btn = document.getElementById('toggle-password');
+    if (pwd && btn) {
+        btn.onclick = () => {
+            const isPwd = pwd.type === 'password';
+            pwd.type = isPwd ? 'text' : 'password';
+            btn.textContent = isPwd ? '🙈' : '👁️';
+            btn.setAttribute('aria-label', isPwd ? 'Hide password' : 'Show password');
+        };
+    }
     // Ensure the form ID in index.html is 'login-form-element'
     const loginForm = document.getElementById('login-form-element'); 
     if (loginForm) {
