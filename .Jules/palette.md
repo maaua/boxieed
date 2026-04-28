@@ -1,0 +1,3 @@
+## 2025-05-14 - [Password Toggle Accessibility and Specificity]
+**Learning:** Broad CSS selectors (e.g., `#login-form button`) can inadvertently style absolute-positioned elements like password toggles, often setting `width: 100%` and breaking the layout. Additionally, icon-only buttons require both `aria-label` for screen readers and `title` for mouse tooltips to be fully accessible.
+**Action:** Use high-specificity ID selectors (e.g., `#login-form-element #toggle-password`) to override parent styles and ensure `width: auto`. Always include `type="button"` for toggles inside forms to prevent accidental submission.
