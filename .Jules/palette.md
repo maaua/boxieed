@@ -1,0 +1,3 @@
+## 2025-05-14 - Password Visibility Toggle Implementation
+**Learning:** Broad CSS selectors (e.g., `#login-form button`) can cause layout regressions when adding new elements like password toggles. Using high-specificity ID selectors (e.g., `#login-form-element #password`) and wrapping inputs in a relative container allows for precise positioning and styling without `!important`. Dynamically updating `aria-label` and `title` alongside visual icons (emojis) ensures a consistent experience for both screen reader and mouse users.
+**Action:** Always wrap interactive input decorations in a `.password-wrapper` (or similar) with `position: relative`, use `type="button"` for toggles to prevent form submission, and prioritize ID-based specificity for layout-critical overrides.
