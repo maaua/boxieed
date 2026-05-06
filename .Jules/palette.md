@@ -1,0 +1,3 @@
+## 2025-05-14 - [Password Toggle and Focus States]
+**Learning:** Broad CSS selectors (e.g., `#login-form button`) can cause layout regressions for absolute-positioned elements like password toggles; always use higher specificity (ID selectors) and `width: auto` to prevent the toggle from covering the input.
+**Action:** When implementing interactive toggles, ensure 'aria-label' is updated dynamically and use ID-based CSS selectors to override generic styles without `!important`.
