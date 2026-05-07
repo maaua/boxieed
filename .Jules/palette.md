@@ -1,0 +1,3 @@
+## 2025-05-15 - Improving Login Accessibility & Password Security Feedback
+**Learning:** Broad CSS selectors like `#login-form button` can cause layout regressions when new elements (like password toggles) are added with specific positioning requirements. Using high-specificity IDs like `#login-submit` ensures styles are applied predictably. Additionally, wrapping sensitive inputs in a relative container with internal padding prevents UI overlap when adding visibility toggles.
+**Action:** Always wrap password inputs in a `.password-wrapper` and use ID-specific selectors for layout-critical buttons to maintain isolation and prevent regressions.
