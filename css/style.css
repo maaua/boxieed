@@ -58,3 +58,43 @@ header h1 {
 #login-form button:hover {
     background-color: #555;
 }
+
+/* Accessibility and Micro-UX Enhancements */
+:focus-visible {
+    outline: 3px solid #007bff !important;
+    outline-offset: 2px;
+}
+
+#login-form-element input:focus {
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#login-form-element #password {
+    padding-right: 40px;
+}
+
+#login-form-element #toggle-password {
+    position: absolute;
+    right: 5px;
+    background: none;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    color: inherit;
+    font-size: 1.2rem;
+    width: auto;
+}
+
+#login-submit {
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#login-submit:active {
+    transform: scale(0.98);
+}
