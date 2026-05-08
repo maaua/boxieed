@@ -1,0 +1,3 @@
+## 2025-05-08 - Password Visibility and Focus Indicators
+**Learning:** Implementing a password toggle requires careful coordination between HTML (button type="button"), CSS (absolute positioning and padding-right), and JS (ARIA labels and type switching) to avoid form submission bugs and layout shifts. Additionally, global focus-visible styles with high specificity ensure consistent accessibility for keyboard users across the platform.
+**Action:** Always use high-specificity ID selectors to override parent styles for micro-UX elements like toggles, and ensure interactive elements have clear visual feedback (:active scale) and focus indicators (:focus-visible).
