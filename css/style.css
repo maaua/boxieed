@@ -38,12 +38,35 @@ header h1 {
 }
 
 #login-form input[type="text"],
-#login-form input[type="password"] {
+#login-form-element #password {
     width: 100%;
     padding: 8px;
     box-sizing: border-box;
     border: 1px solid #ddd;
     border-radius: 3px;
+}
+
+#login-form-element #password {
+    padding-right: 40px;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#login-form-element #toggle-password {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    width: auto;
 }
 
 #login-form button {

@@ -1,0 +1,3 @@
+## 2025-05-15 - [Password Visibility Toggle Implementation]
+**Learning:** When implementing a password visibility toggle, wrapping the input and button in a relative-positioned container and using absolute positioning for the button is an effective pattern. To prevent text overlap, the input field must have sufficient `padding-right`. Using high-specificity ID selectors (e.g., `#login-form-element #password`) ensures these layout-critical styles are correctly applied and maintain stability when the input's `type` attribute changes.
+**Action:** Always use a wrapper for input/button pairs that need to visually overlap, and ensure the input's padding accounts for the absolute-positioned element's width.
