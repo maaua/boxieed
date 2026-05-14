@@ -1,0 +1,3 @@
+## 2025-05-15 - Password Visibility Toggle & Accessibility
+**Learning:** When implementing a password visibility toggle, wrapping the input and button in a relative-positioned container (.password-wrapper) ensures layout stability. Using high-specificity ID selectors (#login-form-element #password) is necessary to override broad parent styles without using !important for layout properties. Associating autocomplete attributes ('username', 'current-password') significantly improves the UX for users with password managers.
+**Action:** Always use a wrapper for inputs with adjacent icons/buttons and prioritize standard autocomplete attributes for all authentication forms.
