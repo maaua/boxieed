@@ -1,0 +1,3 @@
+## 2025-05-22 - Password Visibility Toggle and Enhanced Focus Indicators
+**Learning:** Using high-specificity selectors (e.g., `#login-form-element #toggle-password`) is essential to override broad container-based styles (like `#login-form button { width: 100% }`) without resorting to `!important`. Additionally, `:focus-visible` provides a robust way to ensure keyboard accessibility without affecting the visual experience for mouse users.
+**Action:** Always audit parent container styles for broad child selectors when adding new interactive elements, and prefer `:focus-visible` for global accessibility focus indicators.
