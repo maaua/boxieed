@@ -1,0 +1,3 @@
+## 2025-05-14 - [Selector Consistency in CSS Refactoring]
+**Learning:** When identifying and correcting ID mismatches in HTML (e.g., changing a form's ID from a generic to a specific one), it is critical to perform a repository-wide audit of CSS selectors. Failing to update all related selectors (username inputs, buttons, labels) that depend on the old ID or a mismatched parent-child relationship will lead to significant visual regressions.
+**Action:** Always use grep to find all occurrences of a selector or parent ID before refactoring, and verify that every element in a component (like a login form) still receives its intended styles after the change.
