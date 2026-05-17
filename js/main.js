@@ -92,17 +92,22 @@ function handleLogin() {
     }
 }
 
-// Event listener for login form submission would call handleLogin()
 document.addEventListener('DOMContentLoaded', () => {
-    // Ensure the form ID in index.html is 'login-form-element'
-    const loginForm = document.getElementById('login-form-element'); 
+    const loginForm = document.getElementById('login-form-element');
     if (loginForm) {
-        loginForm.addEventListener('submit', (event) => {
-            event.preventDefault(); // Prevent actual form submission for this conceptual example
-            console.log('Login form submission intercepted (conceptual)...');
-            handleLogin(); // Call the conceptual login handler
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleLogin();
         });
-    } else {
-        console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
+    }
+    const passInput = document.getElementById('password');
+    const toggleBtn = document.getElementById('toggle-password');
+    if (passInput && toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            const isPass = passInput.type === 'password';
+            passInput.type = isPass ? 'text' : 'password';
+            toggleBtn.textContent = isPass ? '🙈' : '👁️‍🗨️';
+            toggleBtn.setAttribute('aria-label', isPass ? 'Hide password' : 'Show password');
+        });
     }
 });
