@@ -58,3 +58,16 @@ header h1 {
 #login-form button:hover {
     background-color: #555;
 }
+
+#login-form-element input:focus, #login-form-element button:focus {
+    outline: 3px solid #007bff;
+    outline-offset: 2px;
+}
+
+.password-wrapper { position: relative; display: flex; align-items: center; }
+#password { padding-right: 40px; }
+#toggle-password {
+    position: absolute; right: 5px; background: none; border: none;
+    padding: 5px; width: auto; font-size: 1.2rem; cursor: pointer;
+}
+#toggle-password:focus { outline: 2px solid #007bff; outline-offset: 0; }
