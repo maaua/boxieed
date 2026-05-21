@@ -1,0 +1,3 @@
+## 2025-05-15 - Password Visibility Toggle Implementation
+**Learning:** When implementing a password visibility toggle, absolute positioning of the toggle button within a relative container (.password-wrapper) ensures layout stability. High-specificity selectors (e.g., #login-form-element #password) are necessary to override parent block styles (like width: 100%) and ensure adequate padding-right (40px) to prevent text overlap with the toggle icon. Always update ARIA labels dynamically alongside the icon change for screen reader accessibility.
+**Action:** Use a .password-wrapper container and high-specificity ID selectors for all form sub-elements to ensure consistent layout and accessibility across different parent containers.
