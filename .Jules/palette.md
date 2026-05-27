@@ -1,0 +1,3 @@
+## 2025-05-14 - Password Visibility Toggle and Accessibility Enhancements
+**Learning:** High-specificity ID selectors (e.g., `#login-form-element #password`) are necessary to override base styles without `!important` when target elements are nested in styled containers. For icon-only toggle buttons positioned within an input's layout, using `!important` on reset properties (`background`, `border`, `padding`) is a safe way to ensure layout stability against generic parent button selectors.
+**Action:** When implementing micro-UX components like input toggles, always audit parent container selectors (e.g., `#login-form button`) to anticipate and prevent styling collisions.
