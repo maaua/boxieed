@@ -1,0 +1,3 @@
+## 2024-05-28 - Accessible Focus States in Contained Forms
+**Learning:** In projects with broad container-based selectors (like `#login-form button`), implementing micro-UX components like absolute-positioned toggles requires high-specificity reset selectors (e.g., `#login-form-element #toggle-password`) to prevent layout regressions. Additionally, using `:focus-visible` with a high-contrast outline (`3px solid #007bff`) ensures accessibility without cluttering the UI for mouse users.
+**Action:** Always audit parent container styles when adding child interactive elements and prioritize `:focus-visible` for all new interactive components.
