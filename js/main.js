@@ -81,28 +81,23 @@ function handleLogin() {
                 // window.location.href = "dashboard.html"; // Or an error page
         }
     } else {
-        // 6. Basic error handling
-        console.error("Login failed: User not found or password incorrect.");
-        // Example: Display error message on the page
-        // const errorMessageElement = document.getElementById('login-error-message');
-        // if (errorMessageElement) {
-        //     errorMessageElement.textContent = "Invalid username or password.";
-        //     errorMessageElement.style.display = 'block';
-        // }
+        console.error("Login failed.");
+        const msg = document.getElementById('login-error-message');
+        if (msg) { msg.textContent = "Invalid credentials."; msg.style.display = 'block'; }
     }
 }
 
-// Event listener for login form submission would call handleLogin()
 document.addEventListener('DOMContentLoaded', () => {
-    // Ensure the form ID in index.html is 'login-form-element'
-    const loginForm = document.getElementById('login-form-element'); 
-    if (loginForm) {
-        loginForm.addEventListener('submit', (event) => {
-            event.preventDefault(); // Prevent actual form submission for this conceptual example
-            console.log('Login form submission intercepted (conceptual)...');
-            handleLogin(); // Call the conceptual login handler
+    const btn = document.getElementById('toggle-password');
+    const pwd = document.getElementById('password');
+    if (btn && pwd) {
+        btn.addEventListener('click', () => {
+            const isPwd = pwd.type === 'password';
+            pwd.type = isPwd ? 'text' : 'password';
+            btn.textContent = isPwd ? '🙈' : '👁️';
+            btn.setAttribute('aria-label', isPwd ? 'Hide password' : 'Show password');
         });
-    } else {
-        console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
     }
+    const form = document.getElementById('login-form-element');
+    if (form) form.addEventListener('submit', (e) => { e.preventDefault(); handleLogin(); });
 });
