@@ -46,6 +46,27 @@ header h1 {
     border-radius: 3px;
 }
 
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#login-form-element #password {
+    padding-right: 40px;
+}
+
+#login-form-element #toggle-password {
+    position: absolute;
+    right: 5px;
+    background: none !important;
+    border: none !important;
+    padding: 5px !important;
+    cursor: pointer;
+    color: #333;
+    width: auto !important;
+}
+
 #login-form button {
     background-color: #333;
     color: #fff;
@@ -57,4 +78,9 @@ header h1 {
 
 #login-form button:hover {
     background-color: #555;
+}
+
+#login-form-element :focus-visible {
+    outline: 3px solid #007bff;
+    outline-offset: 2px;
 }

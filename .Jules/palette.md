@@ -1,0 +1,3 @@
+## 2025-05-14 - Overriding Broad Container Button Styles
+**Learning:** The application uses broad selectors like `#login-form button` that apply heavy styling (background, padding, width) to all buttons in a form. This makes adding small, icon-only utility buttons inside inputs difficult without using `!important` or even higher specificity to reset those styles.
+**Action:** When adding utility buttons to existing forms, audit for high-specificity container-level button styles and use targeted ID selectors combined with `!important` resets to ensure the utility icon displays correctly without layout breakage.
