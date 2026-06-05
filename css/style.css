@@ -55,6 +55,9 @@ header h1 {
     cursor: pointer;
 }
 
-#login-form button:hover {
-    background-color: #555;
-}
+#login-form button:hover { background-color: #555; }
+#login-form-element :focus-visible { outline: 3px solid #007bff; outline-offset: 2px; }
+.password-wrapper { position: relative; display: flex; align-items: center; }
+#login-form #password { padding-right: 40px; }
+#login-form #toggle-password { position: absolute; right: 5px; background: none !important; border: none !important; padding: 5px !important; width: auto !important; color: inherit; font-size: 1.2rem; }
+#login-submit:disabled { background-color: #ccc; cursor: not-allowed; }
