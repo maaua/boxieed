@@ -5,6 +5,17 @@
  * This function simulates the login process and outlines the steps involved.
  */
 function handleLogin() {
+    const loginForm = document.getElementById('login-form-element');
+    const submitBtn = loginForm ? loginForm.querySelector('button[type="submit"]') : null;
+    if (submitBtn) {
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Logging in...";
+        setTimeout(() => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        }, 1000);
+    }
     // 1. Retrieve username and password from the login form in index.html
     // Example:
     // const usernameInput = document.getElementById('username');
