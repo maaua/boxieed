@@ -1,0 +1,3 @@
+## 2025-05-14 - Enhanced Password Field Accessibility and Usability
+**Learning:** For password visibility toggles implemented as absolute-positioned buttons within an input container, it is critical to apply 'padding-right' to the input field itself to prevent user-typed text from overlapping the icon. Additionally, using ':focus-visible' for custom focus indicators ensures accessibility for keyboard users without adding visual noise for mouse users.
+**Action:** Always pair absolute-positioned input icons with appropriate horizontal padding on the input and use ':focus-visible' for enhanced focus states.
