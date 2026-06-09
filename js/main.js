@@ -94,15 +94,34 @@ function handleLogin() {
 
 // Event listener for login form submission would call handleLogin()
 document.addEventListener('DOMContentLoaded', () => {
-    // Ensure the form ID in index.html is 'login-form-element'
-    const loginForm = document.getElementById('login-form-element'); 
+    const loginForm = document.getElementById('login-form-element');
+    const togglePassword = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+
+    if (togglePassword && passwordInput) {
+        togglePassword.addEventListener('click', () => {
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            togglePassword.textContent = isPassword ? '🙈' : '👁️';
+            togglePassword.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+    }
+
     if (loginForm) {
         loginForm.addEventListener('submit', (event) => {
-            event.preventDefault(); // Prevent actual form submission for this conceptual example
+            event.preventDefault();
+            const loginBtn = document.getElementById('login-button');
+            const originalText = loginBtn.textContent;
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Logging in...';
             console.log('Login form submission intercepted (conceptual)...');
-            handleLogin(); // Call the conceptual login handler
+            setTimeout(() => {
+                handleLogin();
+                loginBtn.disabled = false;
+                loginBtn.textContent = originalText;
+            }, 1000);
         });
     } else {
-        console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
+        console.warn('Login form with ID "login-form-element" not found.');
     }
 });

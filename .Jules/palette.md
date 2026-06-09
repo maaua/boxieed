@@ -1,0 +1,3 @@
+## 2025-05-15 - Form Selector Consistency and Micro-UX Feedback
+**Learning:** When implementing micro-UX components like password toggles within legacy forms, using high-specificity selectors (e.g., `#form-id #component-id`) is crucial to avoid layout breakage from global button styles. Additionally, providing immediate visual feedback during form submission (loading state) significantly reduces double-clicks and improves perceived performance even in conceptual prototypes.
+**Action:** Always verify that CSS selectors match the specific form ID used in HTML and JS to ensure consistent behavior across all layers of the stack.
