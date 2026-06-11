@@ -99,10 +99,23 @@ document.addEventListener('DOMContentLoaded', () => {
     if (loginForm) {
         loginForm.addEventListener('submit', (event) => {
             event.preventDefault(); // Prevent actual form submission for this conceptual example
-            console.log('Login form submission intercepted (conceptual)...');
-            handleLogin(); // Call the conceptual login handler
+            const btn = loginForm.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
+            btn.disabled = true; btn.textContent = 'Logging in...';
+            setTimeout(() => {
+                handleLogin(); btn.disabled = false; btn.textContent = originalText;
+            }, 1000);
         });
-    } else {
-        console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
+    }
+
+    const togglePassword = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+    if (togglePassword && passwordInput) {
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            togglePassword.textContent = type === 'password' ? '👁️' : '🙈';
+            togglePassword.setAttribute('aria-label', type === 'password' ? 'Show password' : 'Hide password');
+        });
     }
 });
