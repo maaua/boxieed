@@ -1,0 +1,3 @@
+## 2025-05-14 - CSS Specificity and Component Overrides
+**Learning:** In this project's flat CSS structure, generic ID-based selectors like `#login-form button` can inadvertently style all buttons within a section. To add specialized interactive components (like a password toggle) without using `!important`, high-specificity chained ID selectors (e.g., `#login-form-element #toggle-password`) are required to successfully override parent container styles.
+**Action:** Always inspect the specificity of existing ID-based layout selectors before adding new interactive elements to avoid style leakage and ensure clean resets.

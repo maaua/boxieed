@@ -94,13 +94,24 @@ function handleLogin() {
 
 // Event listener for login form submission would call handleLogin()
 document.addEventListener('DOMContentLoaded', () => {
-    // Ensure the form ID in index.html is 'login-form-element'
+    const togglePassword = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+    if (togglePassword && passwordInput) {
+        togglePassword.addEventListener('click', () => {
+            const isPass = passwordInput.type === 'password';
+            passwordInput.type = isPass ? 'text' : 'password';
+            togglePassword.textContent = isPass ? '🙈' : '👁️';
+            togglePassword.setAttribute('aria-label', isPass ? 'Hide password' : 'Show password');
+        });
+    }
     const loginForm = document.getElementById('login-form-element'); 
     if (loginForm) {
-        loginForm.addEventListener('submit', (event) => {
-            event.preventDefault(); // Prevent actual form submission for this conceptual example
-            console.log('Login form submission intercepted (conceptual)...');
-            handleLogin(); // Call the conceptual login handler
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = loginForm.querySelector('button[type="submit"]');
+            const oldTxt = btn.textContent;
+            btn.disabled = true; btn.textContent = 'Logging in...';
+            setTimeout(() => { handleLogin(); btn.disabled = false; btn.textContent = oldTxt; }, 1000);
         });
     } else {
         console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
