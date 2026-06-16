@@ -99,6 +99,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (loginForm) {
         loginForm.addEventListener('submit', (event) => {
             event.preventDefault(); // Prevent actual form submission for this conceptual example
+            const submitBtn = loginForm.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Logging in...';
+            }
             console.log('Login form submission intercepted (conceptual)...');
             handleLogin(); // Call the conceptual login handler
         });
