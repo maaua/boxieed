@@ -94,15 +94,16 @@ function handleLogin() {
 
 // Event listener for login form submission would call handleLogin()
 document.addEventListener('DOMContentLoaded', () => {
-    // Ensure the form ID in index.html is 'login-form-element'
+    const pwdInput = document.getElementById('password'), toggleBtn = document.getElementById('toggle-password');
+    if (pwdInput && toggleBtn) toggleBtn.addEventListener('click', () => {
+        const isPwd = pwdInput.type === 'password'; pwdInput.type = isPwd ? 'text' : 'password';
+        toggleBtn.textContent = isPwd ? '🙈' : '👁️'; toggleBtn.ariaLabel = isPwd ? 'Hide password' : 'Show password';
+    });
     const loginForm = document.getElementById('login-form-element'); 
-    if (loginForm) {
-        loginForm.addEventListener('submit', (event) => {
-            event.preventDefault(); // Prevent actual form submission for this conceptual example
-            console.log('Login form submission intercepted (conceptual)...');
-            handleLogin(); // Call the conceptual login handler
-        });
-    } else {
-        console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
-    }
+    if (loginForm) loginForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const btn = loginForm.querySelector('button[type="submit"]'), orig = btn.textContent;
+        btn.disabled = true; btn.textContent = 'Logging in...';
+        setTimeout(() => { handleLogin(); btn.disabled = false; btn.textContent = orig; }, 1000);
+    });
 });
