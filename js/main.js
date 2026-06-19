@@ -97,10 +97,21 @@ document.addEventListener('DOMContentLoaded', () => {
     // Ensure the form ID in index.html is 'login-form-element'
     const loginForm = document.getElementById('login-form-element'); 
     if (loginForm) {
+        const togglePassword = document.getElementById('toggle-password'), passwordInput = document.getElementById('password');
+        if (togglePassword && passwordInput) {
+            togglePassword.addEventListener('click', () => {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                togglePassword.textContent = type === 'password' ? '👁️' : '🙈';
+                togglePassword.setAttribute('aria-label', type === 'password' ? 'Show password' : 'Hide password');
+            });
+        }
         loginForm.addEventListener('submit', (event) => {
-            event.preventDefault(); // Prevent actual form submission for this conceptual example
+            event.preventDefault();
+            const btn = loginForm.querySelector('button[type="submit"]');
+            if (btn) { btn.disabled = true; btn.textContent = 'Logging in...'; }
             console.log('Login form submission intercepted (conceptual)...');
-            handleLogin(); // Call the conceptual login handler
+            handleLogin();
         });
     } else {
         console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
