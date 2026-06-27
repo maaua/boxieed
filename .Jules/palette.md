@@ -1,0 +1,3 @@
+## 2025-05-15 - [Specificity and CSS Overrides]
+**Learning:** In this repository, generic button and input styles in `style.css` can be difficult to override for micro-components like an inline password toggle. Using high-specificity ID selectors (e.g., `#login-form-element #password`) and strategic `!important` on layout properties (width, background) for absolute-positioned elements ensures the UX enhancement doesn't inherit clashing styles.
+**Action:** Always verify new micro-components against existing generic selectors and use IDs or `!important` where necessary to protect component integrity.
