@@ -55,6 +55,16 @@ header h1 {
     cursor: pointer;
 }
 
-#login-form button:hover {
+#login-form-element button:hover {
     background-color: #555;
+}
+
+#login-form-element button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+#login-form-element :focus-visible {
+    outline: 3px solid #007bff;
+    outline-offset: 2px;
 }
