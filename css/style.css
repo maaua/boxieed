@@ -37,16 +37,38 @@ header h1 {
     margin-bottom: 5px;
 }
 
-#login-form input[type="text"],
-#login-form input[type="password"] {
+#login-form-element input[type="text"],
+#login-form-element input[type="password"] {
     width: 100%;
     padding: 8px;
+    padding-right: 35px !important;
     box-sizing: border-box;
     border: 1px solid #ddd;
     border-radius: 3px;
 }
 
-#login-form button {
+.password-wrapper {
+    position: relative;
+}
+
+#toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    width: auto;
+}
+
+#login-form-element :focus-visible {
+    outline: 3px solid #007bff;
+    outline-offset: 2px;
+}
+
+#login-form-element button[type="submit"] {
     background-color: #333;
     color: #fff;
     padding: 10px 15px;
@@ -55,6 +77,6 @@ header h1 {
     cursor: pointer;
 }
 
-#login-form button:hover {
+#login-form-element button[type="submit"]:hover {
     background-color: #555;
 }
