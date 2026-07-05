@@ -58,3 +58,8 @@ header h1 {
 #login-form button:hover {
     background-color: #555;
 }
+
+#login-form button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
