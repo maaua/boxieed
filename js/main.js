@@ -94,15 +94,21 @@ function handleLogin() {
 
 // Event listener for login form submission would call handleLogin()
 document.addEventListener('DOMContentLoaded', () => {
-    // Ensure the form ID in index.html is 'login-form-element'
     const loginForm = document.getElementById('login-form-element'); 
     if (loginForm) {
         loginForm.addEventListener('submit', (event) => {
-            event.preventDefault(); // Prevent actual form submission for this conceptual example
-            console.log('Login form submission intercepted (conceptual)...');
-            handleLogin(); // Call the conceptual login handler
+            event.preventDefault();
+            const submitBtn = loginForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Logging in...';
+            setTimeout(() => {
+                handleLogin();
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }, 1000);
         });
     } else {
-        console.warn('Login form with ID "login-form-element" not found. Ensure it exists in index.html.');
+        console.warn('Login form with ID "login-form-element" not found.');
     }
 });
